@@ -13,7 +13,7 @@ function UserDashboard() {
 
   const navigate = useNavigate();
   
-  const API_URL = import.meta.env.VITE_API_URL //.replace(/\/$/, "");
+  const API_URL = import.meta.env.VITE_API_URL.replace(/\/$/, "");
 
   useEffect(() => {
     const fetchData = async () => {
@@ -26,7 +26,7 @@ function UserDashboard() {
 
         const config = { headers: { Authorization: `Bearer ${token}` } };
 
-        const resUsers = await axios.get(`${API_URL.replace(/\/$/, "")}/api/auth/all`, config);
+        const resUsers = await axios.get(`${API_URL}/api/auth/all`, config);
         setShelters(resUsers.data.filter((u) => u.role?.toLowerCase() === "protectora"));
 
         const resInterests = await axios.get(`${API_URL}/api/interests/mine`, config);
