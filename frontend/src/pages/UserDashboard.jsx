@@ -52,7 +52,7 @@ function UserDashboard() {
       const config = { headers: { Authorization: `Bearer ${token}` } };
 
       const res = await axios.get(
-        `${API_URL.replace(/\/$/, "")}/api/animals/shelter/${shelter._id}`,
+        `${API_URL}api/animals/shelter/${shelter._id}`,
         config
       );
       setAnimals(res.data);
