@@ -1,7 +1,9 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import axios from "axios";
+
+const API_URL = import.meta.env.VITE_API_URL.replace(/\/$/, "");
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -11,8 +13,6 @@ function Contact() {
     message: "",
   });
   const [status, setStatus] = useState(null);
-  
-  const API_URL = useMemo(() => import.meta.env.VITE_API_URL, []);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -23,7 +23,7 @@ function Contact() {
     setStatus(null);
 
     try {
-      const res = await axios.post(`${API_URL}api/contact`, formData);
+      const res = await axios.post(`${API_URL}/api/contact`, formData);
 
       if (res.data.success) {
         setStatus("success");

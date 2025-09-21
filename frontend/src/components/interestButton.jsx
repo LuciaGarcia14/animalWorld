@@ -24,11 +24,11 @@ function InterestButton({ animal, shelterId, interests, setInterests }) {
           shelter: shelterId,
           message: `Estoy interesado en ${animal.name}`,
         };
-        const res = await axios.post(`${API_URL}api/interests`, payload, config);
+        const res = await axios.post(`${API_URL}/api/interests`, payload, config);
 
         setInterests((prev) => [...prev, res.data]);
       } else {
-        await axios.delete(`${API_URL}api/interests`, {
+        await axios.delete(`${API_URL}/api/interests`, {
           headers: { Authorization: `Bearer ${token}` },
           data: { animal: animal._id },
         });
