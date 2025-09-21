@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useCallback } from "react";
 import axios from "axios";
 
 function InterestButton({ animal, shelterId, interests, setInterests }) {
@@ -11,7 +11,7 @@ function InterestButton({ animal, shelterId, interests, setInterests }) {
     return id?.toString() === animal._id;
   });
 
-  const toggleInterest = async () => {
+  const toggleInterest = useCallback(async () => {
     try {
       setLoading(true);
       const token = localStorage.getItem("token");
@@ -45,7 +45,7 @@ function InterestButton({ animal, shelterId, interests, setInterests }) {
     } finally {
       setLoading(false);
     }
-  };
+  }, [animal._id, animal.name, shelterId, interested, API_URL, setInterests]);
 
   return (
     <button

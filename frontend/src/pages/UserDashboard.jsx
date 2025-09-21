@@ -14,6 +14,7 @@ function UserDashboard() {
   const navigate = useNavigate();
   
   const API_URL = useMemo(() => import.meta.env.VITE_API_URL.replace(/\/$/, ""), []);
+  const BACKEND_URL = useMemo(() => import.meta.env.VITE_BACKEND_URL || import.meta.env.VITE_API_URL, []);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -142,7 +143,7 @@ function UserDashboard() {
                     <div className="card shadow-sm border-0" style={{ background: "#fffdf9" }}>
                       {animal.photo && (
                         <img
-                          src={`${API_URL}${animal.photo}`}
+                          src={`${BACKEND_URL}${animal.photo}`}
                           alt={animal.name}
                           className="card-img-top"
                           style={{ maxHeight: "200px", objectFit: "cover" }}
