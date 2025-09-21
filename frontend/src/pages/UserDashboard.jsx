@@ -14,7 +14,6 @@ function UserDashboard() {
   const navigate = useNavigate();
   
   const API_URL = useMemo(() => import.meta.env.VITE_API_URL.replace(/\/$/, ""), []);
-  const BACKEND_URL = useMemo(() => import.meta.env.VITE_BACKEND_URL || import.meta.env.VITE_API_URL, []);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -27,10 +26,10 @@ function UserDashboard() {
 
         const config = { headers: { Authorization: `Bearer ${token}` } };
 
-        const resUsers = await axios.get(`${API_URL}api/auth/all`, config);
+        const resUsers = await axios.get(`${API_URL}/api/auth/all`, config);
         setShelters(resUsers.data.filter((u) => u.role?.toLowerCase() === "protectora"));
 
-        const resInterests = await axios.get(`${API_URL}api/interests/mine`, config);
+        const resInterests = await axios.get(`${API_URL}/api/interests/mine`, config);
         setInterests(resInterests.data);
       } catch (err) {
         console.error("Error cargando datos:", err);
@@ -53,7 +52,7 @@ function UserDashboard() {
       const config = { headers: { Authorization: `Bearer ${token}` } };
 
       const res = await axios.get(
-        `${API_URL}api/animals/shelter/${shelter._id}`,
+        `${API_URL}/api/animals/shelter/${shelter._id}`,
         config
       );
       setAnimals(res.data);
@@ -141,17 +140,6 @@ function UserDashboard() {
                 animals.map((animal) => (
                   <div className="col-md-4 mb-3" key={animal._id}>
                     <div className="card shadow-sm border-0" style={{ background: "#fffdf9" }}>
-                      {animal.photo && (
-                        <img
-                          src={`${BACKEND_URL}${animal.photo}`}
-                          alt={animal.name}
-                          className="card-img-top"
-                          style={{ maxHeight: "200px", objectFit: "cover" }}
-                          onError={(e) => {
-                            e.target.src = "/placeholder.png";
-                          }}
-                        />
-                      )}
                       <div className="card-body">
                         <h5 className="fw-semibold">{animal.name}</h5>
                         <p><strong>Especie:</strong> {animal.species}</p>
