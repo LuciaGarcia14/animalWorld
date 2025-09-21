@@ -11,7 +11,6 @@ const animalSchema = new mongoose.Schema(
       ref: "animalShelters",
       required: true,
     },
-    photo: { type: String, default: null },
   },
   { timestamps: true }
 );

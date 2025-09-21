@@ -47,7 +47,6 @@ const create = async (req, res) => {
     const animal = new Animal({
       ...req.body,
       shelter: req.user._id, 
-      photo: req.file ? `/uploads/animals/${req.file.filename}` : null, 
     });
 
     await animal.save();
@@ -73,9 +72,6 @@ const update = async (req, res) => {
     }
 
     const updates = { ...req.body };
-    if (req.file) {
-      updates.photo = `/uploads/animals/${req.file.filename}`; 
-    }
 
     const updatedAnimal = await Animal.findOneAndUpdate(
       { _id: req.params.id, shelter: req.user._id },
