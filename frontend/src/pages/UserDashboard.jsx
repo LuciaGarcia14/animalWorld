@@ -27,10 +27,10 @@ function UserDashboard() {
 
         const config = { headers: { Authorization: `Bearer ${token}` } };
 
-        const resUsers = await axios.get(`${API_URL}/api/auth/all`, config);
+        const resUsers = await axios.get(`${API_URL}api/auth/all`, config);
         setShelters(resUsers.data.filter((u) => u.role?.toLowerCase() === "protectora"));
 
-        const resInterests = await axios.get(`${API_URL}/api/interests/mine`, config);
+        const resInterests = await axios.get(`${API_URL}api/interests/mine`, config);
         setInterests(resInterests.data);
       } catch (err) {
         console.error("Error cargando datos:", err);
@@ -53,7 +53,7 @@ function UserDashboard() {
       const config = { headers: { Authorization: `Bearer ${token}` } };
 
       const res = await axios.get(
-        `${API_URL}/api/animals/shelter/${shelter._id}`,
+        `${API_URL}api/animals/shelter/${shelter._id}`,
         config
       );
       setAnimals(res.data);

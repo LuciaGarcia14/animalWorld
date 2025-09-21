@@ -23,7 +23,7 @@ function Contact() {
     setStatus(null);
 
     try {
-      const res = await axios.post(`${API_URL}/api/contact`, formData);
+      const res = await axios.post(`${API_URL}api/contact`, formData);
 
       if (res.data.success) {
         setStatus("success");

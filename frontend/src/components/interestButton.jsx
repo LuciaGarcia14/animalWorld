@@ -1,6 +1,8 @@
 import { useState } from "react";
 import axios from "axios";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 function InterestButton({ animal, shelterId, interests, setInterests }) {
   const [loading, setLoading] = useState(false);
 
@@ -22,11 +24,11 @@ function InterestButton({ animal, shelterId, interests, setInterests }) {
           shelter: shelterId,
           message: `Estoy interesado en ${animal.name}`,
         };
-        const res = await axios.post("http://localhost:5000/api/interests", payload, config);
+        const res = await axios.post(`${API_URL}api/interests`, payload, config);
 
         setInterests((prev) => [...prev, res.data]);
       } else {
-        await axios.delete("http://localhost:5000/api/interests", {
+        await axios.delete(`${API_URL}api/interests`, {
           headers: { Authorization: `Bearer ${token}` },
           data: { animal: animal._id },
         });

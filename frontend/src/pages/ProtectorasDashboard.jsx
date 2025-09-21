@@ -41,7 +41,7 @@ function ProtectoraDashboard() {
 
         const config = { headers: { Authorization: `Bearer ${token}` } };
 
-        const resProfile = await axios.get(`${API_URL}/api/protectoras/me`, config);
+        const resProfile = await axios.get(`${API_URL}api/protectoras/me`, config);
         setEditProfile({
           name: resProfile.data.name,
           email: resProfile.data.email,
@@ -51,7 +51,7 @@ function ProtectoraDashboard() {
         });
 
         const resAnimals = await axios.get(
-          `${API_URL}/api/animals/shelter/${resProfile.data._id}`,
+          `${API_URL}api/animals/shelter/${resProfile.data._id}`,
           config
         );
         setAnimals(resAnimals.data);
@@ -79,14 +79,14 @@ function ProtectoraDashboard() {
 
       if (editingAnimal) {
         const res = await axios.put(
-          `${API_URL}/api/animals/${editingAnimal._id}`,
+          `${API_URL}api/animals/${editingAnimal._id}`,
           formData,
           { headers: { ...config.headers, "Content-Type": "multipart/form-data" } }
         );
         setAnimals((prev) => prev.map((a) => (a._id === editingAnimal._id ? res.data : a)));
         setEditingAnimal(null);
       } else {
-        const res = await axios.post(`${API_URL}/api/animals`, formData, {
+        const res = await axios.post(`${API_URL}api/animals`, formData, {
           headers: { ...config.headers, "Content-Type": "multipart/form-data" },
         });
         setAnimals((prev) => [...prev, res.data]);
@@ -104,7 +104,7 @@ function ProtectoraDashboard() {
       const token = localStorage.getItem("token");
       const config = { headers: { Authorization: `Bearer ${token}` } };
 
-      await axios.delete(`${API_URL}/api/animals/${id}`, config);
+      await axios.delete(`${API_URL}api/animals/${id}`, config);
       setAnimals((prev) => prev.filter((a) => a._id !== id));
     } catch (err) {
       console.error("Error al eliminar animal:", err);
@@ -142,7 +142,7 @@ function ProtectoraDashboard() {
 
       const config = { headers: { Authorization: `Bearer ${token}` } };
       const res = await axios.get(
-        `${API_URL}/api/interests/shelter/${editProfile._id}`,
+        `${API_URL}api/interests/shelter/${editProfile._id}`,
         config
       );
       setInterests(res.data);
@@ -157,7 +157,7 @@ function ProtectoraDashboard() {
       const token = localStorage.getItem("token");
       const config = { headers: { Authorization: `Bearer ${token}` } };
 
-      const res = await axios.put(`${API_URL}/api/protectoras/me`, editProfile, config);
+      const res = await axios.put(`${API_URL}api/protectoras/me`, editProfile, config);
       setEditProfile(res.data);
       alert("Perfil actualizado correctamente");
     } catch (err) {

@@ -4,7 +4,7 @@ import axios from "axios";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = import.meta.env.VITE_API_URL.replace(/\/$/, "");
 console.log(API_URL);
 
 function Login() {
@@ -28,11 +28,11 @@ function Login() {
 
     try {
       if (isRegister) {
-        await axios.post(`${API_URL}api/auth/register`, formData);
+        await axios.post(`${API_URL}/api/auth/register`, formData);
         alert("Registro exitoso, ahora puedes iniciar sesión");
         setIsRegister(false);
       } else {
-        const res = await axios.post(`${API_URL}api/auth/login`, {
+        const res = await axios.post(`${API_URL}/api/auth/login`, {
         email: formData.email,
         password: formData.password,
         });
