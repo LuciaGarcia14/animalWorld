@@ -15,7 +15,7 @@ const authRoute = require("./routes/authRoute");
 const interestRoute = require("./routes/interestRoute");
 const contactRoutes = require("./routes/contactRoute");
 
-const frontend = import.meta.env.FRONTEND;
+const frontend = process.env.FRONTEND;
 
 
 const app = express();
