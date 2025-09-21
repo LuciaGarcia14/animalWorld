@@ -62,8 +62,7 @@ function ProtectoraDashboard() {
     };
 
     fetchData();
-  }, []); // Removido navigate de las dependencias para evitar bucle infinito
-
+  }, []); 
   const handleSubmitAnimal = async (e) => {
     e.preventDefault();
     console.log("Intentando guardar animal...");
@@ -73,16 +72,12 @@ function ProtectoraDashboard() {
     const config = { headers: { Authorization: `Bearer ${token}` } };
 
     try {
-      // Convertir age a número
       const animalData = {
         name: newAnimal.name,
         species: newAnimal.species,
         age: parseInt(newAnimal.age),
         description: newAnimal.description
       };
-
-      console.log("Datos a enviar:", animalData);
-      console.log("URL de la API:", `${API_URL}api/animals`);
 
       if (editingAnimal) {
         console.log("Editando animal existente...");
