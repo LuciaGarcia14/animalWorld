@@ -1,9 +1,10 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
+
+const API_URL = import.meta.env.VITE_API_URL;
 
 function Login() {
   const [isRegister, setIsRegister] = useState(false);
@@ -26,13 +27,13 @@ function Login() {
 
     try {
       if (isRegister) {
-        await axios.post("http://localhost:5000/api/auth/register", formData);
+        await axios.post(`${API_URL}/api/auth/register`, formData);
         alert("Registro exitoso, ahora puedes iniciar sesión");
         setIsRegister(false);
       } else {
-        const res = await axios.post("http://localhost:5000/api/auth/login", {
-          email: formData.email,
-          password: formData.password,
+        const res = await axios.post(`${API_URL}/api/auth/login`, {
+        email: formData.email,
+        password: formData.password,
         });
 
         localStorage.setItem("token", res.data.token);

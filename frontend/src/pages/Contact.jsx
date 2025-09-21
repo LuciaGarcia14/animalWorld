@@ -1,8 +1,9 @@
-
 import { useState } from "react";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import axios from "axios";
+
+const API_URL = import.meta.env.VITE_API_URL;
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -22,7 +23,7 @@ function Contact() {
     setStatus(null);
 
     try {
-      const res = await axios.post("http://localhost:5000/api/contact", formData);
+      const res = await axios.post(`${API_URL}/api/contact`, formData);
 
       if (res.data.success) {
         setStatus("success");
