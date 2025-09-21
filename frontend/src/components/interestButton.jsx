@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import axios from "axios";
-
-const API_URL = import.meta.env.VITE_API_URL;
 
 function InterestButton({ animal, shelterId, interests, setInterests }) {
   const [loading, setLoading] = useState(false);
+  
+  const API_URL = useMemo(() => import.meta.env.VITE_API_URL, []);
 
   const interested = interests.some((i) => {
     const id = (i.animal && (i.animal._id || i.animal)) || null;

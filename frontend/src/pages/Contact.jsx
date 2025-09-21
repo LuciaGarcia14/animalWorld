@@ -1,9 +1,7 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import axios from "axios";
-
-const API_URL = import.meta.env.VITE_API_URL;
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -13,6 +11,8 @@ function Contact() {
     message: "",
   });
   const [status, setStatus] = useState(null);
+  
+  const API_URL = useMemo(() => import.meta.env.VITE_API_URL, []);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });

@@ -1,10 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import axios from "axios";
 import InterestButton from "../components/interestButton";
 import { useNavigate } from "react-router-dom";
-
-
-const API_URL = import.meta.env.VITE_API_URL.replace(/\/$/, "");
 
 function UserDashboard() {
   const [user, setUser] = useState(null);
@@ -15,6 +12,8 @@ function UserDashboard() {
   const [interests, setInterests] = useState([]);
 
   const navigate = useNavigate();
+  
+  const API_URL = useMemo(() => import.meta.env.VITE_API_URL.replace(/\/$/, ""), []);
 
   useEffect(() => {
     const fetchData = async () => {

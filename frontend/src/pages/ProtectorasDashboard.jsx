@@ -1,8 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-
-const API_URL = import.meta.env.VITE_API_URL;
 
 function ProtectoraDashboard() {
   const [animals, setAnimals] = useState([]);
@@ -29,6 +27,8 @@ function ProtectoraDashboard() {
   const [interests, setInterests] = useState([]);
 
   const navigate = useNavigate();
+  
+  const API_URL = useMemo(() => import.meta.env.VITE_API_URL, []);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -62,7 +62,7 @@ function ProtectoraDashboard() {
     };
 
     fetchData();
-  }, [navigate]);
+  }, []); // Removido navigate de las dependencias
 
   const handleSubmitAnimal = async (e) => {
     e.preventDefault();
