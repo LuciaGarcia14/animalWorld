@@ -147,6 +147,9 @@ function UserDashboard() {
                           alt={animal.name}
                           className="card-img-top"
                           style={{ maxHeight: "200px", objectFit: "cover" }}
+                          onError={(e) => {
+                            e.target.src = "/placeholder.png";
+                          }}
                         />
                       )}
                       <div className="card-body">

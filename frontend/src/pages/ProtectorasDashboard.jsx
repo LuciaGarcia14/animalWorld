@@ -286,8 +286,8 @@ function ProtectoraDashboard() {
                             className="card-img-top"
                             style={{ maxHeight: "200px", objectFit: "cover" }}
                             onError={(e) => {
-                            e.target.src = "/placeholder.png"; 
-                          }}
+                              e.target.src = "/placeholder.png";
+                            }}
                         />
                       )}
                       <div className="card-body d-flex flex-column">
