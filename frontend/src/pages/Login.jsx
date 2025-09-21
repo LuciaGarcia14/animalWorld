@@ -1,8 +1,10 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
+
+const API_URL = import.meta.env.VITE_API_URL;
 
 function Login() {
   const [isRegister, setIsRegister] = useState(false);
@@ -15,8 +17,6 @@ function Login() {
   });
 
   const navigate = useNavigate();
-  
-  const API_URL = useMemo(() => import.meta.env.VITE_API_URL.replace(/\/$/, ""), []);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
