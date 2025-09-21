@@ -1,6 +1,9 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState} from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+
+
+const API_URL = import.meta.env.VITE_API_URL.replace(/\/$/, "");
 
 function ProtectoraDashboard() {
   const [animals, setAnimals] = useState([]);
@@ -9,7 +12,6 @@ function ProtectoraDashboard() {
     species: "",
     age: "",
     description: "",
-    photo: null,
   });
   const [editingAnimal, setEditingAnimal] = useState(null);
 
@@ -27,9 +29,6 @@ function ProtectoraDashboard() {
   const [interests, setInterests] = useState([]);
 
   const navigate = useNavigate();
-  
-  const API_URL = useMemo(() => import.meta.env.VITE_API_URL, []);
-  const BACKEND_URL = useMemo(() => import.meta.env.VITE_BACKEND_URL || import.meta.env.VITE_API_URL, []);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -42,7 +41,7 @@ function ProtectoraDashboard() {
 
         const config = { headers: { Authorization: `Bearer ${token}` } };
 
-        const resProfile = await axios.get(`${API_URL}api/protectoras/me`, config);
+        const resProfile = await axios.get(`${API_URL}/api/protectoras/me`, config);
         setEditProfile({
           name: resProfile.data.name,
           email: resProfile.data.email,
@@ -52,7 +51,7 @@ function ProtectoraDashboard() {
         });
 
         const resAnimals = await axios.get(
-          `${API_URL}api/animals/shelter/${resProfile.data._id}`,
+          `${API_URL}/api/animals/shelter/${resProfile.data._id}`,
           config
         );
         setAnimals(resAnimals.data);
@@ -63,40 +62,53 @@ function ProtectoraDashboard() {
     };
 
     fetchData();
-  }, []); // Removido navigate de las dependencias
+  }, []); // Removido navigate de las dependencias para evitar bucle infinito
 
   const handleSubmitAnimal = async (e) => {
     e.preventDefault();
+    console.log("Intentando guardar animal...");
+    console.log("Datos del animal:", newAnimal);
+    
     const token = localStorage.getItem("token");
     const config = { headers: { Authorization: `Bearer ${token}` } };
 
     try {
-      const formData = new FormData();
-      formData.append("name", newAnimal.name);
-      formData.append("species", newAnimal.species);
-      formData.append("age", newAnimal.age);
-      formData.append("description", newAnimal.description);
-      if (newAnimal.photo) formData.append("photo", newAnimal.photo);
+      // Convertir age a número
+      const animalData = {
+        name: newAnimal.name,
+        species: newAnimal.species,
+        age: parseInt(newAnimal.age),
+        description: newAnimal.description
+      };
+
+      console.log("Datos a enviar:", animalData);
+      console.log("URL de la API:", `${API_URL}api/animals`);
 
       if (editingAnimal) {
+        console.log("Editando animal existente...");
         const res = await axios.put(
-          `${API_URL}api/animals/${editingAnimal._id}`,
-          formData,
-          { headers: { ...config.headers, "Content-Type": "multipart/form-data" } }
+          `${API_URL}/api/animals/${editingAnimal._id}`,
+          animalData,
+          config
         );
+        console.log("Animal editado:", res.data);
         setAnimals((prev) => prev.map((a) => (a._id === editingAnimal._id ? res.data : a)));
         setEditingAnimal(null);
       } else {
-        const res = await axios.post(`${API_URL}api/animals`, formData, {
-          headers: { ...config.headers, "Content-Type": "multipart/form-data" },
-        });
+        console.log(" Creando nuevo animal...");
+        const res = await axios.post(`${API_URL}/api/animals`, animalData, config);
+        console.log("Animal creado:", res.data);
         setAnimals((prev) => [...prev, res.data]);
       }
 
-      setNewAnimal({ name: "", species: "", age: "", description: "", photo: null });
+      setNewAnimal({ name: "", species: "", age: "", description: "" });
       setActiveView("home");
+      console.log("Animal guardado exitosamente!");
     } catch (err) {
       console.error("Error al guardar animal:", err);
+      console.error("Detalles del error:", err.response?.data);
+      console.error("Status del error:", err.response?.status);
+      alert(`Error al guardar animal: ${err.response?.data?.error || err.message}`);
     }
   };
 
@@ -105,7 +117,7 @@ function ProtectoraDashboard() {
       const token = localStorage.getItem("token");
       const config = { headers: { Authorization: `Bearer ${token}` } };
 
-      await axios.delete(`${API_URL}api/animals/${id}`, config);
+      await axios.delete(`${API_URL}/api/animals/${id}`, config);
       setAnimals((prev) => prev.filter((a) => a._id !== id));
     } catch (err) {
       console.error("Error al eliminar animal:", err);
@@ -119,7 +131,6 @@ function ProtectoraDashboard() {
       species: animal.species,
       age: animal.age,
       description: animal.description,
-      photo: null,
     });
     setActiveView("add");
   };
@@ -143,7 +154,7 @@ function ProtectoraDashboard() {
 
       const config = { headers: { Authorization: `Bearer ${token}` } };
       const res = await axios.get(
-        `${API_URL}api/interests/shelter/${editProfile._id}`,
+        `${API_URL}/api/interests/shelter/${editProfile._id}`,
         config
       );
       setInterests(res.data);
@@ -158,7 +169,7 @@ function ProtectoraDashboard() {
       const token = localStorage.getItem("token");
       const config = { headers: { Authorization: `Bearer ${token}` } };
 
-      const res = await axios.put(`${API_URL}api/protectoras/me`, editProfile, config);
+      const res = await axios.put(`${API_URL}/api/protectoras/me`, editProfile, config);
       setEditProfile(res.data);
       alert("Perfil actualizado correctamente");
     } catch (err) {
@@ -192,7 +203,7 @@ function ProtectoraDashboard() {
               onClick={() => {
                 setActiveView("add");
                 setEditingAnimal(null);
-                setNewAnimal({ name: "", species: "", age: "", description: "", photo: null });
+                setNewAnimal({ name: "", species: "", age: "", description: "" });
               }}
             >
               <i className="bi bi-plus-circle-fill me-2"></i>Añadir Animal
@@ -279,17 +290,23 @@ function ProtectoraDashboard() {
                 filteredAnimals.map((animal) => (
                   <div className="col-md-4 mb-4" key={animal._id}>
                     <div className="card shadow-sm border-0 h-100" style={{ background: "#fffdf9" }}>
-                      {animal.photo && (
-                        <img
-                            src={`${BACKEND_URL}${animal.photo}`}
-                            alt={animal.name}
-                            className="card-img-top"
-                            style={{ maxHeight: "200px", objectFit: "cover" }}
-                            onError={(e) => {
-                              e.target.src = "/placeholder.png";
-                            }}
-                        />
-                      )}
+                      <div 
+                        className="card-img-top" 
+                        style={{ 
+                          height: "200px", 
+                          background: "#f8f5f0", 
+                          display: "flex", 
+                          alignItems: "center", 
+                          justifyContent: "center",
+                          color: "#7b5e44",
+                          borderBottom: "1px solid #e9ecef"
+                        }}
+                      >
+                        <div className="text-center">
+                          <i className="bi bi-paw" style={{ fontSize: "3rem" }}></i>
+                          <div className="mt-2">🐾</div>
+                        </div>
+                      </div>
                       <div className="card-body d-flex flex-column">
                         <h5 className="fw-semibold">{animal.name}</h5>
                         <p className="mb-1"><strong>Especie:</strong> {animal.species}</p>
@@ -325,7 +342,7 @@ function ProtectoraDashboard() {
             <h4 className="fw-bold mb-3" style={{ color: "#7b5e44" }}>
               {editingAnimal ? "Editar Animal" : "Añadir Animal"}
             </h4>
-            <form onSubmit={handleSubmitAnimal} className="row g-3" encType="multipart/form-data">
+            <form onSubmit={handleSubmitAnimal} className="row g-3">
               <div className="col-md-3">
                 <input
                   type="text"
@@ -365,13 +382,6 @@ function ProtectoraDashboard() {
                   onChange={(e) => setNewAnimal({ ...newAnimal, description: e.target.value })}
                 />
               </div>
-              <div className="col-md-6">
-                <input
-                  type="file"
-                  className="form-control"
-                  onChange={(e) => setNewAnimal({ ...newAnimal, photo: e.target.files[0] })}
-                />
-              </div>
               <div className="col-12">
                 <button type="submit" className="btn btn-dark">
                   {editingAnimal ? "Guardar Cambios" : "Añadir"}
@@ -381,7 +391,7 @@ function ProtectoraDashboard() {
                   className="btn btn-secondary ms-2"
                   onClick={() => {
                     setEditingAnimal(null);
-                    setNewAnimal({ name: "", species: "", age: "", description: "", photo: null });
+                    setNewAnimal({ name: "", species: "", age: "", description: "" });
                     setActiveView("home");
                   }}
                 >
