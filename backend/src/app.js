@@ -51,6 +51,10 @@ app.use(
   })
 );
 
+app.get("/", (req, res) => {
+  res.send("Bienvenido a la API de Animal World - Tu servidor está funcionando correctamente.");
+});
+
 app.use("*", (req, res) => {
   console.warn("404 para:", req.method, req.originalUrl);
   res.status(404).json({ error: "Ruta no encontrada" });
